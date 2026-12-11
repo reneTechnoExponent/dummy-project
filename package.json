@@ -1,0 +1,10 @@
+{
+  "name": "dummy-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "node --check src/cart.js && node --check src/utils.js"
+  },
+  "engines": { "node": ">=18" }
+}
