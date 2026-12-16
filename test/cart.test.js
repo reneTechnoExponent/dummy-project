@@ -14,3 +14,8 @@ test('applies 10% discount', () => {
   c.add('a', 100);
   assert.strictEqual(c.total(10), 90);
 });
+
+test('empty cart total is 0', () => {
+  const c = new Cart();
+  assert.strictEqual(c.total(), 0);
+});
