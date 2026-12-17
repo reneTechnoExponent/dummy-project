@@ -6,7 +6,7 @@ class Cart {
   subtotal() { return sum(this.items.map(i => i.price * i.qty)); }
   total(discountPct = 0) {
     const s = this.subtotal();
-    return s - s * (discountPct / 100);
+    return Number((s - s * (discountPct / 100)).toFixed(2));
   }
 }
 
