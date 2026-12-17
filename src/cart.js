@@ -9,7 +9,7 @@ class Cart {
     const s = this.subtotal();
     let result = s - s * (discountPct / 100);
     // round to 2 decimal places
-    return Math.round(result * 100) / 100;
+    return Number(result.toFixed(2));
   }
 }
 
