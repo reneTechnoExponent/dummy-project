@@ -4,10 +4,12 @@ class Cart {
   constructor() { this.items = []; }
   add(name, price, qty = 1) { this.items.push({ name, price, qty }); }
   subtotal() { return sum(this.items.map(i => i.price * i.qty)); }
-  // BUG (seeded): discount is 1% per 10 instead of a 10% discount
+  // Fixed: discount is now correctly applied as discountPct / 100 and rounded to 2 decimals
   total(discountPct = 0) {
     const s = this.subtotal();
-    return s - s * (discountPct / 1000);
+    let result = s - s * (discountPct / 100);
+    // round to 2 decimal places
+    return Number(result.toFixed(2));
   }
 }
 
