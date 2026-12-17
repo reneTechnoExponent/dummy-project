@@ -7,7 +7,7 @@ class Cart {
   // BUG (seeded): discount is 1% per 10 instead of a 10% discount
   total(discountPct = 0) {
     const s = this.subtotal();
-    return s - s * (discountPct / 100);
+    return Math.round((s - s * (discountPct / 100)) * 100) / 100;
   }
 }
 
