@@ -19,3 +19,10 @@ test('empty cart has total 0', () => {
   const c = new Cart();
   assert.strictEqual(c.total(), 0);
 });
+
+test('0% discount returns the exact subtotal', () => {
+  const c = new Cart();
+  c.add('a', 10, 2);
+  c.add('b', 5);
+  assert.strictEqual(c.total(0), c.subtotal());
+});
